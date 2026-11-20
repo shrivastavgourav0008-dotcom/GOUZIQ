@@ -30,7 +30,8 @@ jobs:
       # 4. Set up Android SDK
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-
+      - name: Accept Android SDK Licenses
+        run: yes | sdkmanager --licenses
       # 5. Build GOUZIQ APK
       - name: Build APK
         working-directory: LastWave-Native-main
