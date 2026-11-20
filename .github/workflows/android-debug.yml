@@ -16,6 +16,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
 
       - name: Extract GOUZIQ source
         run: |
@@ -25,16 +26,18 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Install Android platform
-        run: sdkmanager "platforms;android-37"
+      - name: Enable automatic SDK downloads
+        run: |
+          echo "android.builder.sdkDownload=true" >> LastWave-Native-main/gradle.properties
 
-      - name: Build APK
+      - name: Build GOUZIQ APK
         working-directory: LastWave-Native-main
-        run: ./gradlew :app:assembleDebug --no-daemon
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
       - name: Save APK
         uses: actions/upload-artifact@v4
         with:
           name: GOUZIQ-APK
           path: LastWave-Native-main/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
           
