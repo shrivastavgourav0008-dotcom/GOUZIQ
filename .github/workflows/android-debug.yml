@@ -12,7 +12,7 @@ jobs:
       - name: Download project
         uses: actions/checkout@v4
 
-      # 2. Extract Android source FIRST
+      # 2. Extract Android source
       - name: Extract GOUZIQ source
         run: |
           unzip -q GOUZIQ-Android-Source.zip
@@ -20,20 +20,21 @@ jobs:
 
       # 3. Install Java 17
       - name: Install Java 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
           cache: gradle
           cache-dependency-path: LastWave-Native-main/**/*.gradle*
 
-      # 4. Set up Android SDK
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-      - name: Accept Android SDK Licenses
-        run: yes | sdkmanager --licenses
-      # 5. Build GOUZIQ APK
-      - name: Build APK
+      # 4. Setup Android SDK (FIXED)
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
+
+      # 5. Build APK
+      - name: Build GOUZIQ APK
         working-directory: LastWave-Native-main
         run: |
           ./gradlew :app:assembleDebug --no-daemon
@@ -45,3 +46,4 @@ jobs:
           name: GOUZIQ-APK
           path: LastWave-Native-main/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+          
